@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Puro vs Bootstrap — Investigación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ink: #1a1814;
+            --ink-muted: #6b6760;
+            --ink-light: #b0ada8;
+            --paper: #f5f2ed;
+            --paper-warm: #ede9e2;
+            --paper-dark: #e2ddd6;
+            --accent: #c94b2c;
+            --accent-dark: #9b3520;
+            --blue: #2563a8;
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'DM Sans', system-ui, sans-serif;
+        }
+
+        body {
+            font-family: var(--sans);
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.7;
+        }
+
+        /* Recreación del Header Original con Clases de Bootstrap + Toque custom */
+        .header-main {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 4rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Patrón de líneas del original */
+        .header-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.03) 60px, rgba(255,255,255,0.03) 61px);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        h1, h2, h3 { font-family: var(--serif); }
+        
+        .section-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+        }
+        .section-eyebrow::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--paper-dark);
+        }
+
+        .pull-quote {
+            border-left: 4px solid var(--accent);
+            background-color: var(--paper-warm);
+            font-family: var(--serif);
+            font-style: italic;
+        }
+
+        .code-header {
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.25rem;
+            font-size: 12px;
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 0;
+        }
+
+        /* Colores de sintaxis del original */
+        .cmt { color: #6a9955; }
+        .tag { color: #569cd6; }
+        .att { color: #9cdcfe; }
+        .str { color: #ce9178; }
+        .sel { color: #d7ba7d; }
+        .kw { color: #569cd6; }
+        .val { color: #ce9178; }
+
+        .table thead { background-color: var(--ink); color: var(--paper); }
+        .table-wrapper { border: 1px solid var(--paper-dark); border-radius: 10px; overflow: hidden; }
+
+        .procon-header { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; }
+        
+        .verdict-box {
+            background: var(--ink);
+            color: var(--paper);
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header-main text-center">
+    <div class="container position-relative">
+        <div class="eyebrow mb-3">Investigación Colaborativa · Caso 1</div>
+        <h1 class="display-4 fw-black mb-3">Diferencia de Implementación:<br><span style="color: var(--accent);">CSS Puro vs Bootstrap</span></h1>
+        
+        <p class="mx-auto" style="max-width: 560px; color: #b0ada8; font-size: 15px;">
+            Análisis comparativo sobre la construcción de una barra de navegación (Navbar) utilizando dos enfoques distintos del desarrollo frontend.
+        </p>
+        <div class="mt-4">
+            <a href="index.html" class="btn btn-outline-light btn-sm px-4 py-2" style="border-color: var(--accent); color: var(--accent);">
+                Página sin Bootstrap
+            </a>
+        </div>
+        <div class="d-flex justify-content-center flex-wrap gap-4 mt-4 small text-secondary">
+            <span><strong>Asignatura:</strong> Desarrollo Web</span>
+            <span><strong>Formato:</strong> Investigación en equipo</span>
+            <span><strong>Duración:</strong> 60 minutos</span>
+        </div>
+    </div>
+</header>
+
+<div class="py-3 text-center text-white fst-italic serif" style="background-color: var(--accent); font-size: 15px;">
+    "¿Por qué existen los frameworks de CSS? ¿Y cuándo conviene usarlos?"
+</div>
+
+<main class="container my-5" style="max-width: 900px;">
+
+    <section class="mb-5">
+        <div class="section-eyebrow mb-2">01 · Contexto</div>
+        <h2 class="h2 fw-bold mb-4">¿De qué trata esta investigación?</h2>
+        <p>Una barra de navegación (Navbar) es uno de los componentes más comunes y necesarios en cualquier sitio web. Sin embargo, la forma en que se construye puede variar significativamente: desde escribir cada línea de CSS a mano hasta usar un framework como Bootstrap que provee componentes listos para usar.</p>
+        <p>Esta investigación analiza ambos enfoques de forma práctica y objetiva, comparando métricas concretas: cuántas líneas de código se necesitan, qué tan compleja es la implementación, cómo responden en dispositivos móviles y qué implica mantenerlos a largo plazo.</p>
+        
+        <div class="pull-quote p-4 my-4 rounded-end shadow-sm">
+            Un framework no es "mejor" por defecto — es una herramienta. La clave está en entender cuándo la herramienta se ajusta al problema.
+        </div>
+    </section>
+
+    <section class="mb-5 pt-4 border-top">
+        <div class="section-eyebrow mb-2">02 · Métricas Rápidas</div>
+        <h2 class="h2 fw-bold mb-3">Navbar básica: números concretos</h2>
+        <p class="mb-4">Comparación al construir una navbar funcional con logo, links de navegación y menú hamburguesa responsive.</p>
+
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="bg-white p-4 border-top border-3 border-primary shadow-sm rounded h-100">
+                    <div class="eyebrow mb-1 opacity-75 text-dark">Líneas de código</div>
+                    <div class="h2 fw-bold mb-0" style="color: var(--blue);">~80</div>
+                    <div class="small text-muted mt-1">CSS Puro (HTML + CSS)</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="bg-white p-4 border-top border-3 border-danger shadow-sm rounded h-100">
+                    <div class="eyebrow mb-1 opacity-75 text-dark">Líneas de código</div>
+                    <div class="h2 fw-bold mb-0" style="color: var(--accent);">~20</div>
+                    <div class="small text-muted mt-1">Bootstrap (solo HTML)</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="bg-white p-4 border-top border-3 border-primary shadow-sm rounded h-100">
+                    <div class="eyebrow mb-1 opacity-75 text-dark">Peso en página</div>
+                    <div class="h2 fw-bold mb-0" style="color: var(--blue);">~3</div>
+                    <div class="small text-muted mt-1">KB · solo lo necesario</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="bg-white p-4 border-top border-3 border-danger shadow-sm rounded h-100">
+                    <div class="eyebrow mb-1 opacity-75 text-dark">Peso en página</div>
+                    <div class="h2 fw-bold mb-0" style="color: var(--accent);">~30</div>
+                    <div class="small text-muted mt-1">KB · CSS completo de BS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5 pt-4 border-top">
+        <div class="section-eyebrow mb-2">03 · Código</div>
+        <h2 class="h2 fw-bold mb-4">Así se ve en la práctica</h2>
+        <p class="mb-4">Una misma navbar con logo + 3 links + toggle responsive, implementada con cada enfoque:</p>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card border shadow-sm h-100">
+                    <div class="card-header code-header py-2" style="background: #dce9f7; color: var(--blue);">
+                        <span class="badge rounded-circle p-1 me-1" style="background: var(--blue);"> </span> CSS Puro
+                    </div>
+                    <pre><code><span class="cmt">/* HTML */</span>
+<span class="tag">&lt;nav</span> <span class="att">class</span>=<span class="str">"navbar"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;a</span> <span class="att">class</span>=<span class="str">"brand"</span><span class="tag">&gt;</span>MiSitio<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;/nav&gt;</span>
+
+<span class="cmt">/* CSS */</span>
+<span class="sel">.navbar</span> {
+  <span class="kw">display</span>: <span class="val">flex</span>;
+  <span class="kw">justify-content</span>: <span class="val">space-between</span>;
+}</code></pre>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border shadow-sm h-100">
+                    <div class="card-header code-header py-2" style="background: #f1dede; color: var(--accent-dark);">
+                        <span class="badge rounded-circle p-1 me-1" style="background: var(--accent);"> </span> Bootstrap
+                    </div>
+                    <pre><code><span class="cmt">/* Solo HTML */</span>
+<span class="tag">&lt;nav</span> <span class="att">class</span>=<span class="str">"navbar navbar-expand-lg 
+navbar-dark bg-dark"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="att">class</span>=<span class="str">"container-fluid"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;a</span> <span class="att">class</span>=<span class="str">"navbar-brand"</span><span class="tag">&gt;</span>MiSitio<span class="tag">&lt;/a&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/nav&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5 pt-4 border-top">
+        <div class="section-eyebrow mb-2">04 · Comparativa Detallada</div>
+        <h2 class="h2 fw-bold mb-4">Tabla comparativa por criterios</h2>
+        <div class="table-wrapper shadow-sm">
+            <table class="table table-hover align-middle mb-0 bg-white">
+                <thead>
+                    <tr>
+                        <th class="px-4 py-3 small text-uppercase">Criterio</th>
+                        <th class="small text-uppercase">CSS Puro</th>
+                        <th class="small text-uppercase">Bootstrap</th>
+                        <th class="small text-uppercase">¿Cuál conviene?</th>
+                    </tr>
+                </thead>
+                <tbody class="small">
+                    <tr>
+                        <td class="px-4 fw-bold">Líneas de código</td>
+                        <td style="color: var(--blue);">~80 líneas (HTML + CSS)</td>
+                        <td style="color: var(--accent-dark);">~20 líneas (solo HTML)</td>
+                        <td><span class="badge bg-warning text-dark px-3">Bootstrap (velocidad)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 fw-bold">Complejidad</td>
+                        <td style="color: var(--blue);">Alta — Flexbox, media queries...</td>
+                        <td style="color: var(--accent-dark);">Baja — Clases predefinidas</td>
+                        <td><span class="badge bg-warning text-dark px-3">Bootstrap (novatos)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 fw-bold">Responsividad nativa</td>
+                        <td style="color: var(--blue);">Manual — Media queries</td>
+                        <td style="color: var(--accent-dark);">Automática — Breakpoints</td>
+                        <td><span class="badge bg-warning text-dark px-3">Bootstrap</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 fw-bold">Personalización</td>
+                        <td style="color: var(--blue);">Total — Control pixel a pixel</td>
+                        <td style="color: var(--accent-dark);">Limitada — Estilo genérico</td>
+                        <td><span class="badge bg-info text-dark px-3">CSS Puro</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 fw-bold">Peso de la página</td>
+                        <td style="color: var(--blue);">~3 KB</td>
+                        <td style="color: var(--accent-dark);">~30 KB</td>
+                        <td><span class="badge bg-info text-dark px-3">CSS Puro</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 fw-bold">Mantenimiento</td>
+                        <td style="color: var(--blue);">Estable — Sin dependencias</td>
+                        <td style="color: var(--accent-dark);">Variable — Cambios versión</td>
+                        <td><span class="badge bg-info text-dark px-3">CSS Puro</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 fw-bold">Aprendizaje real</td>
+                        <td style="color: var(--blue);">Alto — Lenguaje base</td>
+                        <td style="color: var(--accent-dark);">Bajo — Menos lógica CSS</td>
+                        <td><span class="badge bg-info text-dark px-3">CSS Puro</span></td>
+                    </tr>
+                    <tr>
+                        <td class="px-4 fw-bold">Velocidad desarrollo</td>
+                        <td style="color: var(--blue);">Lenta en proyectos grandes</td>
+                        <td style="color: var(--accent-dark);">Rápida — Componentes listos</td>
+                        <td><span class="badge bg-warning text-dark px-3">Bootstrap</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="mb-5 pt-4 border-top">
+        <div class="section-eyebrow mb-2">05 · Pros y Contras</div>
+        <h2 class="h2 fw-bold mb-4">Ventajas y desventajas de cada enfoque</h2>
+
+        <div class="mb-5">
+            <h6 class="text-uppercase fw-bold mb-3 small" style="color: var(--blue); letter-spacing: 1px;">— CSS Puro</h6>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-header py-2" style="background: #dce9f7; color: var(--blue);">✓ Ventajas</div>
+                        <ul class="list-group list-group-flush small">
+                            <li class="list-group-item">Control total sobre el diseño y estilos</li>
+                            <li class="list-group-item">Menor peso de archivos — solo lo necesario</li>
+                            <li class="list-group-item">Sin dependencias externas ni riesgo de versiones</li>
+                            <li class="list-group-item">Aprendizaje profundo del lenguaje base de la web</li>
+                            <li class="list-group-item">Código único — nunca "parece Bootstrap"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-header py-2" style="background: #f1dede; color: var(--accent-dark);">✗ Desventajas</div>
+                        <ul class="list-group list-group-flush small">
+                            <li class="list-group-item">Más tiempo de desarrollo, especialmente al inicio</li>
+                            <li class="list-group-item">Responsividad manual con múltiples media queries</li>
+                            <li class="list-group-item">Requiere conocimiento sólido de Flexbox/Grid</li>
+                            <li class="list-group-item">Más propenso a bugs de compatibilidad</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h6 class="text-uppercase fw-bold mb-3 small" style="color: var(--accent); letter-spacing: 1px;">— Bootstrap</h6>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-header py-2" style="background: #dce9f7; color: var(--blue);">✓ Ventajas</div>
+                        <ul class="list-group list-group-flush small">
+                            <li class="list-group-item">Rapidez: navbar funcional y responsive en minutos</li>
+                            <li class="list-group-item">Sistema de grid robusto y probado en millones de sitios</li>
+                            <li class="list-group-item">Documentación extensa y comunidad grande</li>
+                            <li class="list-group-item">Consistencia visual entre componentes</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-header py-2" style="background: #f1dede; color: var(--accent-dark);">✗ Desventajas</div>
+                        <ul class="list-group list-group-flush small">
+                            <li class="list-group-item">Dependencia externa — actualizaciones críticas</li>
+                            <li class="list-group-item">Difícil personalizar más allá del "estilo Bootstrap"</li>
+                            <li class="list-group-item">Carga ~30KB de CSS aunque se usen pocos componentes</li>
+                            <li class="list-group-item">Oculta la lógica real del CSS — menos aprendizaje</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5 pt-4 border-top">
+        <div class="section-eyebrow mb-2">06 · Conclusión</div>
+        <h2 class="h2 fw-bold mb-4">¿Cuándo usar cada uno?</h2>
+        <p class="mb-5">Ni CSS Puro ni Bootstrap es universalmente mejor. La decisión depende del contexto del proyecto: el equipo, el tiempo disponible, el tipo de diseño y el objetivo de aprendizaje.</p>
+
+        <div class="verdict-box p-5 text-center shadow-lg">
+            <h3 class="mb-4 serif display-6">Nuestra conclusión</h3>
+            <p class="mb-3 lead" style="color: #c5c0b8;"><strong>Bootstrap</strong> es ideal para prototipos rápidos, proyectos con plazos ajustados y equipos que priorizan velocidad sobre originalidad visual.</p>
+            <p class="mb-4 lead" style="color: #c5c0b8;"><strong>CSS Puro</strong> es la mejor opción cuando el diseño necesita ser único, cuando el rendimiento es crítico, o cuando el equipo quiere dominar los fundamentos reales del desarrollo web.</p>
+            <div class="pt-4 border-top border-secondary small text-muted">
+                Los frameworks de CSS <strong style="color: var(--accent);">existen porque aceleran lo repetitivo</strong>. Pero conocer CSS puro es lo que te permite romper las limitaciones del framework cuando es necesario.
+            </div>
+        </div>
+        
+        <p class="mt-5 text-muted small fst-italic">
+            Fuentes consultadas: MDN Web Docs, Bootstrap Official Docs (v5), CSS-Tricks — "A Complete Guide to Flexbox", W3Techs Web Technology Surveys 2024.
+        </p>
+    </section>
+
+</main>
+
+<footer class="py-5 text-center small text-muted" style="background-color: var(--paper-dark); border-top: 1px solid var(--paper-dark);">
+    <div class="container">
+        <strong>Investigación Colaborativa · Caso 1</strong> — Diferencia de Implementación: CSS Puro vs Bootstrap<br>
+        Desarrollo Web · Equipo de 2 estudiantes
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
